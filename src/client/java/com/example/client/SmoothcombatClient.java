@@ -16,7 +16,7 @@ import net.minecraft.world.phys.Vec3;
 import org.lwjgl.glfw.GLFW;
 import java.util.Random;
 
-public class SmoothCombatClient implements ClientModInitializer {
+public class SmoothcombatClient implements ClientModInitializer {
     private static final double MAX_REACH = 4.2;
     private static final double MAX_HEIGHT_ABOVE = 2.5;
     private static final float MAX_YAW_STEP = 6.5f;
@@ -33,7 +33,7 @@ public class SmoothCombatClient implements ClientModInitializer {
                 "key.smoothcombat.toggle",
                 InputConstants.Type.KEYSYM,
                 GLFW.GLFW_KEY_J,
-                "category.smoothcombat"
+                KeyMapping.Category.MISC
         ));
         AttackEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
             if (world.isClientSide() && entity instanceof LivingEntity living && living.isAlive()) {
