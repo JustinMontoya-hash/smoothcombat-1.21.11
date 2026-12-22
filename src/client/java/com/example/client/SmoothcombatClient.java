@@ -14,7 +14,6 @@ import net.minecraft.util.ActionResult;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import org.lwjgl.glfw.GLFW;
-
 import java.util.Random;
 
 public class SmoothCombatClient implements ClientModInitializer {
@@ -23,7 +22,6 @@ public class SmoothCombatClient implements ClientModInitializer {
     private static final float MAX_YAW_STEP = 6.5f;
     private static final float MAX_PITCH_STEP = 4.5f;
     private static final float DEAD_ZONE = 1.5f;
-
     private static KeyBinding toggleKey;
     private static boolean enabled = false;
     private static LivingEntity target = null;
@@ -37,19 +35,16 @@ public class SmoothCombatClient implements ClientModInitializer {
                 GLFW.GLFW_KEY_J,
                 "category.smoothcombat"
         ));
-
         AttackEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
             if (world.isClient() && entity instanceof LivingEntity living && living.isAlive()) {
                 target = living;
             }
             return ActionResult.PASS;
         });
-
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
             enabled = false;
             target = null;
         });
-
         ClientTickEvents.END_CLIENT_TICK.register(this::onClientTick);
     }
 
@@ -57,27 +52,20 @@ public class SmoothCombatClient implements ClientModInitializer {
         if (client.player == null || client.world == null) {
             return;
         }
-
         while (toggleKey.wasPressed()) {
             enabled = !enabled;
             if (!enabled) {
                 target = null;
             }
-            client.player.sendMessage(
-                    Text.literal("SmoothCombat: " + (enabled ? "ON" : "OFF")),
-                    true
-            );
+            client.player.sendMessage(Text.literal("SmoothCombat: " + (enabled ? "ON" : "OFF")), true);
         }
-
         if (!enabled || target == null) {
             return;
         }
-
         if (!isValidTarget(client, target)) {
             target = null;
             return;
         }
-
         smoothAimAtTarget(client, target);
     }
 
@@ -103,19 +91,15 @@ public class SmoothCombatClient implements ClientModInitializer {
         double dy = aimPoint.y - eyePos.y;
         double dz = aimPoint.z - eyePos.z;
         double horizontalDist = Math.sqrt(dx * dx + dz * dz);
-
         float desiredYaw = (float) (MathHelper.atan2(dz, dx) * (180.0 / Math.PI)) - 90.0f;
         float desiredPitch = (float) (-(MathHelper.atan2(dy, horizontalDist) * (180.0 / Math.PI)));
-
         float yawDiff = MathHelper.wrapDegrees(desiredYaw - client.player.getYaw());
         float pitchDiff = desiredPitch - client.player.getPitch();
-
         if (Math.abs(yawDiff) > DEAD_ZONE) {
             float jitterYaw = (random.nextFloat() - 0.5f) * 0.6f;
             float stepYaw = MathHelper.clamp(yawDiff * 0.35f + jitterYaw, -MAX_YAW_STEP, MAX_YAW_STEP);
             client.player.setYaw(client.player.getYaw() + stepYaw);
         }
-
         if (Math.abs(pitchDiff) > DEAD_ZONE) {
             float jitterPitch = (random.nextFloat() - 0.5f) * 0.4f;
             float stepPitch = MathHelper.clamp(pitchDiff * 0.35f + jitterPitch, -MAX_PITCH_STEP, MAX_PITCH_STEP);
