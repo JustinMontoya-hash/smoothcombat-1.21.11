@@ -11,7 +11,7 @@ import net.minecraft.client.util.InputUtil;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
-import net.minecraft.util.math.MathHelper;
+import net.minecraft.util.Mth;
 import net.minecraft.util.math.Vec3d;
 import org.lwjgl.glfw.GLFW;
 import java.util.Random;
@@ -91,19 +91,19 @@ public class SmoothCombatClient implements ClientModInitializer {
         double dy = aimPoint.y - eyePos.y;
         double dz = aimPoint.z - eyePos.z;
         double horizontalDist = Math.sqrt(dx * dx + dz * dz);
-        float desiredYaw = (float) (MathHelper.atan2(dz, dx) * (180.0 / Math.PI)) - 90.0f;
-        float desiredPitch = (float) (-(MathHelper.atan2(dy, horizontalDist) * (180.0 / Math.PI)));
-        float yawDiff = MathHelper.wrapDegrees(desiredYaw - client.player.getYaw());
+        float desiredYaw = (float) (Math.atan2(dz, dx) * (180.0 / Math.PI)) - 90.0f;
+        float desiredPitch = (float) (-(Math.atan2(dy, horizontalDist) * (180.0 / Math.PI)));
+        float yawDiff = Mth.wrapDegrees(desiredYaw - client.player.getYaw());
         float pitchDiff = desiredPitch - client.player.getPitch();
         if (Math.abs(yawDiff) > DEAD_ZONE) {
             float jitterYaw = (random.nextFloat() - 0.5f) * 0.6f;
-            float stepYaw = MathHelper.clamp(yawDiff * 0.35f + jitterYaw, -MAX_YAW_STEP, MAX_YAW_STEP);
+            float stepYaw = Mth.clamp(yawDiff * 0.35f + jitterYaw, -MAX_YAW_STEP, MAX_YAW_STEP);
             client.player.setYaw(client.player.getYaw() + stepYaw);
         }
         if (Math.abs(pitchDiff) > DEAD_ZONE) {
             float jitterPitch = (random.nextFloat() - 0.5f) * 0.4f;
-            float stepPitch = MathHelper.clamp(pitchDiff * 0.35f + jitterPitch, -MAX_PITCH_STEP, MAX_PITCH_STEP);
-            client.player.setPitch(MathHelper.clamp(client.player.getPitch() + stepPitch, -90.0f, 90.0f));
+            float stepPitch = Mth.clamp(pitchDiff * 0.35f + jitterPitch, -MAX_PITCH_STEP, MAX_PITCH_STEP);
+            client.player.setPitch(Mth.clamp(client.player.getPitch() + stepPitch, -90.0f, 90.0f));
         }
     }
 }
