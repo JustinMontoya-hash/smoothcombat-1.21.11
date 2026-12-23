@@ -1,31 +1,19 @@
 {
   "schemaVersion": 1,
-  "id": "smoothcombat",
+  "id": "swordpvp_assist",
   "version": "${version}",
   "name": "SwordPvPer Assist Mod",
-  "description": "This is an example description! Tell everyone what your mod is about!",
-  "authors": [
-    "Me!"
-  ],
-  "contact": {
-    "homepage": "https://fabricmc.net/",
-    "sources": "https://github.com/FabricMC/fabric-example-mod"
-  },
+  "description": "Client-side Sword PvP assist mod.",
+  "authors": ["Justin"],
   "license": "CC0-1.0",
-  "icon": "assets/smoothcombat/icon.png",
-  "environment": "*",
+  "environment": "client",
   "entrypoints": {
-    "main": [
-      "com.example.Smoothcombat"
-    ],
-    "client": [
-      "com.example.client.SwordPvPerAssistClient"
-    ]
+    "client": ["com.swordpvp.assist.SwordPvPerAssistClient"]
   },
   "mixins": [
-    "smoothcombat.mixins.json",
+    "swordpvp_assist.mixins.json",
     {
-      "config": "smoothcombat.client.mixins.json",
+      "config": "swordpvp_assist.client.mixins.json",
       "environment": "client"
     }
   ],
